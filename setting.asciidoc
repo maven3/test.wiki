@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+	<localRepository>c:\server\repository</localRepository>
+	<pluginGroups>
+	</pluginGroups>
+	<proxies>
+	</proxies>
+	<servers>
+		<server>
+			<id>env-dev</id>
+			<username>admin</username>
+			<password>admin</password>
+		</server>
+	</servers>
+	<mirrors>
+		<mirror>
+			<id>alimaven</id>
+			<name>aliyun maven</name>
+			<url>http://maven.aliyun.com/nexus/content/groups/public/</url>
+			<mirrorOf>central</mirrorOf>
+		</mirror>
+	</mirrors>
+	<profiles>
+		<!--config start -->
+		<profile>
+			<id>env-dev</id>
+			<repositories>		
+				<repository>
+					<id>maven1</id>
+					<name>maven-center</name>
+					<!--<url>
+					https://maven.aliyun.com/nexus/content/groups/public/
+					https://maven.vaadin.com/vaadin-addons/
+					https://repo.spring.io/libs-release/
+					</url>-->
+					<url>https://repo.maven.apache.org/maven2/</url>
+					<releases>
+						<enabled>true</enabled>
+					</releases>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</repository>
+			</repositories>
+			<pluginRepositories>
+				<pluginRepository>
+					<id>nexus1</id>
+					<url>http://maven.1.com/nexus/content/groups/public/</url>
+					<releases>
+						<enabled>true</enabled>
+					</releases>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</pluginRepository>
+			</pluginRepositories>
+		</profile>
+		<!--config end -->
+	</profiles>
+	<activeProfiles>
+		<activeProfile>env-dev</activeProfile>
+	</activeProfiles>
+</settings>
